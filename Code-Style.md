@@ -37,7 +37,8 @@ Here, `$dir` will expand to `?` if unset -- rendering the `rm` non-functional.
 
 I have to state: **do not underestimate the importance of this**.
 
-Imagine what what happen if both of these variables were unset here: `rm -rf "$bonsaihome"/"$tmp"`
+Imagine what what happen if both of these variables were unset here:  
+`rm -rf "$bonsaihome"/"$tmp"`
 
 ### Clean up after yourself
 
