@@ -1,5 +1,13 @@
 # Style
 
+### Use POSIX shell
+
+I hoped this one would go without saying, but do not use "[bashisms](https://en.wiktionary.org/wiki/bashism)".
+
+### Shellcheck
+
+Every pull request must pass shellcheck to be accepted.
+
 ### Comments
 
 Comment heavily. Our makefile strips comments from the executable so there is no excuse for being "lean".
@@ -14,10 +22,6 @@ get() {
 ...
 }
 ```
-
-### Use POSIX shell
-
-I hoped this one would go without saying, but do not use "[bashisms](https://en.wiktionary.org/wiki/bashism)".
 
 ### Safety
 
@@ -35,9 +39,25 @@ I have to state: **do not underestimate the importance of this**.
 
 Imagine what what happen if both of these variables were unset here: `rm -rf "$bonsaihome"/"$tmp"`
 
-### Shellcheck
+### Clean up after yourself
 
-Every pull request must pass shellcheck to be accepted.
+Every function should `unset` any variable and `unset -f` any function it creates.
+
+### If you can, prevent variables from being created (within reason)
+
+Take this simple function for example:
+
+```bash
+# remove leading/trailing whitespace
+trim() {
+    set -- "${1#${1%%[! ]*}}"
+    set -- "${1%${_##*[! ]}}"
+    printf '%s\n' "$1"
+}
+```
+
+Here, manipulating the `$1` variable in the argument array eliminates  
+the need for us to create a variable and then unset it.
 
 ### Squash single-line ifs
 
