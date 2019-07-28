@@ -60,6 +60,12 @@ trim() {
 Here, manipulating the `$1` variable in the argument array eliminates  
 the need for us to create a variable and then unset it.
 
+### Try to stay within 80 character line widths
+
+This makes reading your code on a terminal much easier and is the standard convention.
+
+For a line that shows this in vim use: `:set colorcolumn=80`
+
 ### Squash single-line ifs
 
 Squash if statements if they can fit on one line, within the 80 char limit.
