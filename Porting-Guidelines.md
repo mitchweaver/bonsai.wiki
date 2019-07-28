@@ -49,3 +49,28 @@ prebuild() { bonsai_patch ; }
 build() { bonsai_make ; bonsai_make install ; }
 postbuild { : ; }
 ```
+
+### List dependencies
+
+Triple check to make sure you have all of the dependencies listed.  
+It's wise to test your port in a new chroot with only `core-system` installed to make sure that it compiles.
+
+### Do not list sub-dependencies
+
+Only list the top-most dependencies of a port.
+
+<sub>**Example: bash**</sub>
+
+`bash` requires both `libedit` and `netbsd-curses`,  
+however `netbsd-curses` is required by `libedit`
+
+The tree looks like this:
+```
+bash 
+  └──libedit
+        └──netbsd-curses
+```
+Therefore `bash`'s dependencies should look like:
+```
+deps=libedit
+```
