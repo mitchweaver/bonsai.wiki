@@ -74,3 +74,7 @@ Therefore `bash`'s dependencies should look like:
 ```
 deps=libedit
 ```
+
+### Shellcheck
+
+Make sure your port clears `shellcheck`, with any SC code ignores explained with sound reasoning.
